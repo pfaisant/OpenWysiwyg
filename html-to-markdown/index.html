@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <script type="module" src="/src/tool.js"></script>
+  </head>
+  <body data-tool="html-to-markdown">
+    <!-- site:header -->
+    <main>
+      <div class="tool">
+        <h1>HTML to Markdown converter</h1>
+        <p class="lede">Paste HTML and copy Markdown you can use on GitHub, in your notes or in a prompt.</p>
+        <div class="bench">
+          <section class="pane" aria-label="HTML source">
+            <div class="pane-head"><label for="input">HTML</label><div><button type="button" id="open">Open file</button><button type="button" id="clear">Clear</button></div></div>
+            <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off">&lt;h1&gt;Weekend market&lt;/h1&gt;
+&lt;p&gt;Open &lt;strong&gt;Saturday&lt;/strong&gt;, 9 to 1.
+See the &lt;a href="https://example.com/map"&gt;map&lt;/a&gt;.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Bread&lt;/li&gt;
+  &lt;li&gt;Goat cheese&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Stall&lt;/th&gt;&lt;th&gt;Pitch&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Honey&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Plums&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+</textarea>
+          </section>
+          <section class="pane" aria-label="Markdown result">
+            <div class="pane-head"><strong>Markdown</strong><div><button type="button" id="download">Download</button><button type="button" id="copy" class="primary">Copy Markdown</button></div></div>
+            <pre id="output" tabindex="0" aria-label="Markdown"></pre>
+          </section>
+        </div>
+        <div class="after"><p id="status" role="status">Your text stays in this browser.</p><button type="button" id="edit">Keep editing visually</button></div>
+        <input type="file" id="file" accept=".html,.htm,.txt,text/html,text/plain" hidden />
+      </div>
+      <article class="article">
+        <h2>What your HTML becomes</h2>
+        <table class="examples">
+          <thead><tr><th scope="col">HTML</th><th scope="col">Markdown</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;h2&gt;Opening hours&lt;/h2&gt;</code></td><td><code>## Opening hours</code></td></tr>
+            <tr><td><code>&lt;b&gt;bold&lt;/b&gt; and &lt;i&gt;italic&lt;/i&gt;</code></td><td><code>**bold** and *italic*</code></td></tr>
+            <tr><td><code>&lt;del&gt;sold out&lt;/del&gt;</code></td><td><code>~~sold out~~</code></td></tr>
+            <tr><td><code>&lt;a href="https://example.com"&gt;map&lt;/a&gt;</code></td><td><code>[map](https://example.com)</code></td></tr>
+            <tr><td><code>&lt;img src="plums.jpg" alt="Plums"&gt;</code></td><td><code>![Plums](plums.jpg)</code></td></tr>
+            <tr><td><code>&lt;blockquote&gt;Cash only&lt;/blockquote&gt;</code></td><td><code>&gt; Cash only</code></td></tr>
+            <tr><td><code>&lt;pre&gt;&lt;code class="language-js"&gt;pay()&lt;/code&gt;&lt;/pre&gt;</code></td><td><code>```js
+pay()
+```</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2>What Markdown cannot carry</h2>
+        <p>Markdown describes structure, so anything purely visual is dropped:</p>
+        <ul>
+          <li>Colours, fonts, alignment, classes and inline styles.</li>
+          <li>Merged cells. A table that uses <code>colspan</code> or <code>rowspan</code> can lose its shape, so check it afterwards.</li>
+          <li>Underlines. The text stays without the line.</li>
+          <li>Scripts, styles, forms and embedded frames. Videos from other sites disappear with their frame.</li>
+        </ul>
+
+        <h2>Getting a clean result</h2>
+        <h3>Copy only the part you need</h3>
+        <p>A saved web page also contains its menus and footer, and they convert too. In your browser’s developer tools, right-click the article element, choose <em>Copy</em>, then <em>Copy outerHTML</em>, and paste that here.</p>
+        <h3>You have formatted text, not HTML code?</h3>
+        <p>Paste it into the <a href="/">editor</a> instead. It accepts formatted text from a web page or a document. Turn on <em>File actions</em> in Settings, then choose <em>Documents</em> and <em>Copy Markdown</em>.</p>
+        <h3>A table came out as HTML?</h3>
+        <p>Markdown tables need a header row. A table without <code>&lt;th&gt;</code> cells is left as HTML, which GitHub and most Markdown apps still display. Change the first row to <code>&lt;th&gt;</code> cells to convert it.</p>
+        <h3>Relative links stay relative</h3>
+        <p><code>href="/map"</code> becomes <code>[map](/map)</code>. If the Markdown will live somewhere else, make those links absolute first.</p>
+      </article>
+    </main>
+    <!-- site:footer -->
+  </body>
+</html>

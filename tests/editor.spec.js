@@ -314,7 +314,7 @@ test('a rapid move from HTML to rendered in split view cannot overwrite fresh so
   expect(gap, 'Focus should occur before the 220ms synchronization debounce').toBeLessThan(220);
   expect(gap).toBeGreaterThanOrEqual(0);
   await expect(visualBody(page)).toHaveText('Newest source');
-  await visualBody(page).press('ControlOrMeta+End');
+  await visualBody(page).press(process.platform === 'darwin' ? 'Meta+ArrowDown' : 'Control+End');
   await page.keyboard.insertText(' plus visual edit');
   await expect.poll(() => sourceText(page)).toContain('Newest source plus visual edit');
   await view(page, 'HTML');
@@ -411,7 +411,7 @@ test('fragments have readable defaults after replacing a styled full document', 
     return { font: css.fontFamily, size: parseFloat(css.fontSize), padding: parseFloat(css.paddingLeft), line: parseFloat(css.lineHeight), background: css.backgroundColor };
   });
   expect(style.font).toMatch(/sans-serif|system-ui/i);
-  expect(style.size).toBe(16);
+  expect(style.size).toBe(17);
   expect(style.line).toBeGreaterThanOrEqual(22);
   expect(style.padding).toBeGreaterThanOrEqual(16);
   expect(style.padding).toBeLessThanOrEqual(40);

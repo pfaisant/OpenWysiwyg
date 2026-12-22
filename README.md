@@ -1,6 +1,15 @@
 # OpenWysiwyg
 
-A local HTML editor at [wysiwyg.pfa87.cc](https://wysiwyg.pfa87.cc).
+A free visual editor for HTML and Markdown that runs in the browser:
+**[openwysiwyg.hackdict.com](https://openwysiwyg.hackdict.com/)**
+
+![A Markdown document shown as a finished page in OpenWysiwyg](public/og/home.png)
+
+The same converters are available as single-purpose pages:
+[Markdown to HTML](https://openwysiwyg.hackdict.com/markdown-to-html/),
+[HTML to Markdown](https://openwysiwyg.hackdict.com/html-to-markdown/) and an
+[HTML viewer](https://openwysiwyg.hackdict.com/html-viewer/). The
+[guide](https://openwysiwyg.hackdict.com/guide/) covers formats, shortcuts and privacy.
 
 Start with a blank page. Paste HTML, Markdown or plain text; the header shows
 the detected format. Click that label to choose a format manually. Switch between
@@ -48,6 +57,15 @@ Requires Node.js 22.12 or newer and npm.
 npm ci
 npm run dev
 ```
+
+## Public pages
+
+`site/pages.js` holds the title, description and structured data of every public
+page, with the shared header and footer. `vite.config.js` writes them into the HTML at
+build time and creates the sitemap. When a page's text changes, update `CONTENT_DATE`
+there. The example tables must match the converter; `tests/pages.spec.js` checks each
+row. After a visual change, run `npm run images` between two builds to redraw the icons
+and preview images.
 
 ## Build and serve
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <script type="module" src="/src/tool.js"></script>
+  </head>
+  <body data-tool="markdown-to-html">
+    <!-- site:header -->
+    <main>
+      <div class="tool">
+        <h1>Markdown to HTML converter</h1>
+        <p class="lede">Paste Markdown and copy the HTML. It converts as you type.</p>
+        <div class="bench">
+          <section class="pane" aria-label="Markdown source">
+            <div class="pane-head"><label for="input">Markdown</label><div><button type="button" id="open">Open file</button><button type="button" id="clear">Clear</button></div></div>
+            <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"># Weekend market
+
+Open **Saturday**, 9 to 1. See the [map](https://example.com/map).
+
+- [x] Bread
+- [ ] Goat cheese
+
+| Stall | Pitch |
+| ----- | ----: |
+| Honey | 12    |
+| Plums | 7     |
+</textarea>
+          </section>
+          <section class="pane" aria-label="HTML result">
+            <div class="pane-head"><div class="switch"><button type="button" data-show="code" aria-pressed="true">HTML</button><button type="button" data-show="preview" aria-pressed="false">Preview</button></div><div><button type="button" id="download">Download</button><button type="button" id="copy" class="primary">Copy HTML</button></div></div>
+            <pre id="output" tabindex="0" aria-label="HTML code"></pre>
+            <div class="stage" hidden><iframe id="preview" sandbox title="Preview of the HTML"></iframe></div>
+          </section>
+        </div>
+        <div class="after"><p id="status" role="status">Your text stays in this browser.</p><button type="button" id="edit">Keep editing visually</button></div>
+        <input type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+      </div>
+      <article class="article">
+        <h2>What your Markdown becomes</h2>
+        <p>The converter reads GitHub Flavored Markdown, the version used in README files and most note apps.</p>
+        <table class="examples">
+          <thead><tr><th scope="col">Markdown</th><th scope="col">HTML</th></tr></thead>
+          <tbody>
+            <tr><td><code>## Opening hours</code></td><td><code>&lt;h2&gt;Opening hours&lt;/h2&gt;</code></td></tr>
+            <tr><td><code>**bold** and *italic*</code></td><td><code>&lt;p&gt;&lt;strong&gt;bold&lt;/strong&gt; and &lt;em&gt;italic&lt;/em&gt;&lt;/p&gt;</code></td></tr>
+            <tr><td><code>~~sold out~~</code></td><td><code>&lt;p&gt;&lt;del&gt;sold out&lt;/del&gt;&lt;/p&gt;</code></td></tr>
+            <tr><td><code>[map](https://example.com)</code></td><td><code>&lt;p&gt;&lt;a href="https://example.com"&gt;map&lt;/a&gt;&lt;/p&gt;</code></td></tr>
+            <tr><td><code>![Plums](plums.jpg)</code></td><td><code>&lt;p&gt;&lt;img src="plums.jpg" alt="Plums"&gt;&lt;/p&gt;</code></td></tr>
+            <tr><td><code>`npm install`</code></td><td><code>&lt;p&gt;&lt;code&gt;npm install&lt;/code&gt;&lt;/p&gt;</code></td></tr>
+            <tr><td><code>&gt; Cash only</code></td><td><code>&lt;blockquote&gt;
+&lt;p&gt;Cash only&lt;/p&gt;
+&lt;/blockquote&gt;</code></td></tr>
+            <tr><td><code>1. Weigh
+2. Pay</code></td><td><code>&lt;ol&gt;
+&lt;li&gt;Weigh&lt;/li&gt;
+&lt;li&gt;Pay&lt;/li&gt;
+&lt;/ol&gt;</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Good to know</h2>
+        <h3>You get the content, not a whole page</h3>
+        <p>The result has no <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> or CSS, so you can paste it into a CMS, an email template or a page you already have. The styling in the preview is only there to make it readable.</p>
+        <h3>HTML inside your Markdown is kept, except the risky parts</h3>
+        <p>Tags such as <code>&lt;details&gt;</code> or <code>&lt;sup&gt;</code> pass through. Scripts, forms, iframes, <code>&lt;style&gt;</code> blocks and event handlers such as <code>onclick</code> are removed.</p>
+        <h3>A single line break does not start a new line</h3>
+        <p>Markdown joins lines until it finds an empty one. For a break inside a paragraph, end the line with two spaces or a backslash.</p>
+        <h3>Task lists use symbols</h3>
+        <p><code>- [x]</code> becomes a ☑ in a <code>&lt;span&gt;</code>, not a form checkbox. It turns back into <code>[x]</code> if you <a href="/html-to-markdown/">convert the HTML to Markdown</a>.</p>
+        <h3>Headings have no IDs</h3>
+        <p>If you need links to sections, add the <code>id</code> attributes yourself, or let your site generator do it.</p>
+      </article>
+    </main>
+    <!-- site:footer -->
+  </body>
+</html>

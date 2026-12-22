@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <script type="module" src="/src/guide.js"></script>
+  </head>
+  <body>
+    <!-- site:header -->
+    <main class="article">
+      <h1>How OpenWysiwyg works</h1>
+      <p class="lede">A blank page that understands HTML, Markdown and plain text. Write on it, or paste something in and switch between how it looks and how it is written.</p>
+
+      <h2>Start with what you have</h2>
+      <ul>
+        <li><strong>A new document:</strong> open the <a href="/">editor</a> and type.</li>
+        <li><strong>Markdown or HTML code:</strong> paste it. The editor recognises it and shows the finished text.</li>
+        <li><strong>A file:</strong> turn on <em>File actions</em> in Settings, then choose <em>Documents</em> and <em>Open</em>. It reads <code>.html</code>, <code>.htm</code>, <code>.md</code>, <code>.markdown</code> and <code>.txt</code>, up to 10 MB.</li>
+      </ul>
+      <p>The detected format appears beside the name at the top. If the guess is wrong, select it and choose another. Your text is not changed.</p>
+
+      <h2>Two views of one document</h2>
+      <p><em>Rendered</em> is the finished page, and you can edit it directly. The second button shows the source. Switch with <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd>.</p>
+      <p>Looking never rewrites anything: switch back and forth and the source stays exactly as it was. When you edit in the rendered view, the body is written again as clean HTML or standard Markdown. The head and styles of a full HTML page are kept.</p>
+
+      <h2>Settings worth knowing</h2>
+      <table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">What you get</th></tr></thead>
+        <tbody>
+          <tr><td>Formatting toolbar</td><td>Buttons for headings, lists, links, images, tables and alignment.</td></tr>
+          <tr><td>Split view</td><td>Page and source side by side, each following the other.</td></tr>
+          <tr><td>File actions</td><td>Open, copy as HTML, Markdown or formatted text, and download.</td></tr>
+          <tr><td>Word count</td><td>Words, and whether the draft is saved.</td></tr>
+          <tr><td>Remember document</td><td>Keeps your draft in this browser. On by default.</td></tr>
+        </tbody>
+      </table>
+      <p>Without the toolbar, <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>B</kbd> and <kbd>I</kbd> still make text bold and italic, and <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>S</kbd> downloads the document.</p>
+
+      <h2 id="privacy">What stays on your device</h2>
+      <p>Your document. There is no account and no server to upload it to: the draft and your settings are saved in this browser. Clearing the browser’s data deletes them, so download anything you want to keep.</p>
+      <p>Two things do use the network. Images linked in your document load from their own sites. And this website counts page visits with Google Analytics, which does not receive what you write.</p>
+
+      <h2>Run your own copy</h2>
+      <p>OpenWysiwyg is free software under the GPL. It builds to static files with every dependency included, so any web server will do:</p>
+      <pre>git clone https://github.com/pfaisant/OpenWysiwyg
+cd OpenWysiwyg
+npm ci
+npm run build</pre>
+      <p>Then serve the <code>dist</code> folder. The visual editor is TinyMCE and the source editor is CodeMirror. No API key is needed. The <a href="https://github.com/pfaisant/OpenWysiwyg">repository</a> has the details.</p>
+    </main>
+    <!-- site:footer -->
+  </body>
+</html>
