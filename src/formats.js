@@ -39,6 +39,19 @@ turndown.addRule('strikethrough', {
   filter: ['del', 's', 'strike'],
   replacement: content => `~~${content}~~`,
 });
+// One space after the marker, with later lines indented to match. Turndown's
+// default pads every item to four columns.
+turndown.addRule('listItem', {
+  filter: 'li',
+  replacement: (content, node, options) => {
+    const list = node.parentNode;
+    const prefix = list.nodeName === 'OL'
+      ? `${(Number(list.getAttribute('start')) || 1) + [...list.children].indexOf(node)}. `
+      : `${options.bulletListMarker} `;
+    const text = content.replace(/^\n+/, '').replace(/\n+$/, '\n').replace(/\n(?=[^\n])/g, `\n${' '.repeat(prefix.length)}`);
+    return prefix + text + (node.nextSibling && !/\n$/.test(text) ? '\n' : '');
+  },
+});
 turndown.addRule('tableCell', {
   filter: ['th', 'td'],
   replacement: (content, node) => {

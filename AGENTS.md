@@ -1,6 +1,9 @@
 # OpenWysiwyg
 
 - Keep the default interface to the name, detected format, view switch, and Settings.
+- Search and help content lives on its own pages (`markdown-to-html/`, `html-to-markdown/`,
+  `html-viewer/`, `guide/`), linked from Settings. Each converter page must work as a tool
+  and state its real limits. The editor itself stays free of this text.
 - New controls and features belong behind opt-in settings. Do not add onboarding,
   subtitles, sample documents, advertisements, AI features, or promotional copy.
 - Keep raw HTML, Markdown or plain text as the source of truth. Merely switching
@@ -9,7 +12,8 @@
   separate action. Preserve the format and extension of downloaded source files.
 - Never execute document scripts in the rendered editor. Keep sanitization and the
   isolated iframe's restrictive CSP and sandbox.
-- Drafts stay in this browser. Do not add document uploads or analytics.
+- Drafts stay in this browser. Do not add document uploads or analytics. The public
+  host's gateway counts page visits; the guide says so.
 - Workbench integration is local-only: open `http://127.0.0.1:4321/`, keep the local
   server on loopback, and never add personal-machine, tailnet, or public-site links
   or fallbacks. Local deployment work does not authorize a public deployment.

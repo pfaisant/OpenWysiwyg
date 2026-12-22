@@ -33,7 +33,7 @@ for (const name of ['vite.config.js', 'vite.config.mjs', 'vite.config.ts']) {
   try { await addFile(join(root, name), name); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
-for (const name of ['src', 'scripts', 'public', 'tests']) await addTree(join(root, name), name);
+for (const name of ['src', 'site', 'guide', 'markdown-to-html', 'html-to-markdown', 'html-viewer', 'scripts', 'public', 'tests']) await addTree(join(root, name), name);
 try { await addTree(join(root, 'deploy'), 'deploy'); }
 catch (error) { if (error.code !== 'ENOENT') throw error; }
 

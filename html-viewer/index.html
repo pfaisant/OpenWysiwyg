@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <script type="module" src="/src/tool.js"></script>
+  </head>
+  <body data-tool="html-viewer">
+    <!-- site:header -->
+    <main>
+      <div class="tool">
+        <h1>HTML viewer</h1>
+        <p class="lede">Paste HTML or open a file, and see it at phone, tablet or desktop width.</p>
+        <div class="bench" data-layout="viewer">
+          <section class="pane" aria-label="HTML source">
+            <div class="pane-head"><label for="input">HTML</label><div><button type="button" id="open">Open file</button><button type="button" id="clear">Clear</button></div></div>
+            <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    body { margin: 0; font: 18px/1.6 Georgia, serif; color: #2b2118; background: #fff8ec; }
+    header { padding: 48px 32px; background: #b3361e; color: #fff8ec; }
+    h1 { margin: 0; font-size: 44px; line-height: 1.1; }
+    main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 32px; }
+    h2 { margin: 0; font-size: 22px; }
+    @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Weekend market&lt;/h1&gt;Saturday, 9 to 1&lt;/header&gt;
+  &lt;main&gt;
+    &lt;section&gt;&lt;h2&gt;Honey&lt;/h2&gt;Pitch 12&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;Plums&lt;/h2&gt;Pitch 7&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;Bread&lt;/h2&gt;Pitch 3&lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</textarea>
+          </section>
+          <section class="pane" aria-label="Page">
+            <div class="pane-head"><div class="switch" role="group" aria-label="Page width"><button type="button" data-width="390" aria-pressed="false">Phone</button><button type="button" data-width="768" aria-pressed="false">Tablet</button><button type="button" data-width="1280" aria-pressed="true">Desktop</button></div></div>
+            <div class="stage" data-framed><iframe id="preview" sandbox title="The page"></iframe></div>
+          </section>
+        </div>
+        <div class="after"><p><span id="size"></span> <span id="status" role="status"></span></p><button type="button" id="edit">Edit this page visually</button></div>
+        <input type="file" id="file" accept=".html,.htm,.txt,text/html,text/plain" hidden />
+      </div>
+      <article class="article">
+        <h2>What it is good for</h2>
+        <ul>
+          <li>Opening an <code>.html</code> file someone sent you, without running its scripts.</li>
+          <li>Checking HTML written by a colleague, an export or an AI assistant before you use it.</li>
+          <li>Seeing whether a layout holds up on a phone. The width buttons trigger the page’s own media queries.</li>
+        </ul>
+
+        <h2>Why a page can look different here</h2>
+        <h3>JavaScript is switched off</h3>
+        <p>The page runs in a locked frame, so menus, charts and anything else built by a script stay empty. That is what makes it safe to look at a file you do not trust.</p>
+        <h3>CSS from other sites is not loaded</h3>
+        <p>Styles inside the page work: <code>&lt;style&gt;</code> blocks and <code>style</code> attributes. A linked stylesheet, such as Bootstrap from a CDN or your own <code>style.css</code>, is not fetched. Paste its rules into a <code>&lt;style&gt;</code> block to see them.</p>
+        <h3>Images need a full address</h3>
+        <p>An image at <code>https://…</code> loads from its own site, which will see the request. One at <code>images/plums.jpg</code> cannot be found, because only the HTML file was opened.</p>
+
+        <h2>Need to change the page?</h2>
+        <p>Choose <em>Edit this page visually</em> to open it in the <a href="/">editor</a>. You can rewrite the text where you see it, and the head and styles of the file are kept.</p>
+      </article>
+    </main>
+    <!-- site:footer -->
+  </body>
+</html>

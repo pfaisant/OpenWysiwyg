@@ -13,10 +13,10 @@ import contentUi from 'tinymce/skins/ui/oxide/content.min.css?inline';
 import { EditorView, keymap, lineNumbers, placeholder } from '@codemirror/view';
 import { EditorState, Compartment, Annotation } from '@codemirror/state';
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
-import { syntaxHighlighting, defaultHighlightStyle, HighlightStyle, bracketMatching, indentOnInput } from '@codemirror/language';
+import { syntaxHighlighting, HighlightStyle, bracketMatching, indentOnInput } from '@codemirror/language';
 import { tags } from '@lezer/highlight';
 import { html } from '@codemirror/lang-html';
-import { markdown } from '@codemirror/lang-markdown';
+import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { DEFAULT_SETTINGS, readSettings, inspectSource, replaceBody, countWords } from './document.js';
 import { detectFormat, toHTML, fromHTML } from './formats.js';
 import './style.css';
@@ -44,6 +44,20 @@ window.addEventListener('message', event => {
   workbenchOrigin = event.origin;
   announceReady();
 });
+const lightHighlightStyle = HighlightStyle.define([
+  { tag: tags.tagName, color: '#2145d6' },
+  { tag: [tags.attributeName, tags.propertyName], color: '#7a3e9d' },
+  { tag: [tags.string, tags.attributeValue], color: '#0f6b4f' },
+  { tag: tags.comment, color: '#6a707c' },
+  { tag: [tags.keyword, tags.modifier], color: '#7a3e9d' },
+  { tag: [tags.number, tags.bool, tags.null], color: '#a8440c' },
+  { tag: [tags.angleBracket, tags.punctuation, tags.operator], color: '#6a707c' },
+  { tag: tags.heading, color: '#17191f', fontWeight: '600' },
+  { tag: tags.strong, fontWeight: '600' },
+  { tag: tags.emphasis, fontStyle: 'italic' },
+  { tag: tags.link, color: '#2145d6', textDecoration: 'underline' },
+  { tag: tags.monospace, color: '#0f6b4f' },
+]);
 const darkHighlightStyle = HighlightStyle.define([
   { tag: tags.tagName, color: '#84c9a2' },
   { tag: [tags.attributeName, tags.propertyName], color: '#a8c7fa' },
@@ -103,7 +117,7 @@ try {
 } catch { notify('This browser cannot restore the saved draft.'); }
 currentFormat = formatPreference === 'auto' ? detectFormat(source, formatHint) : formatPreference;
 
-function languageFor(format) { return format === 'markdown' ? markdown({ htmlTagLanguage: html() }) : format === 'html' ? html() : []; }
+function languageFor(format) { return format === 'markdown' ? markdown({ base: markdownLanguage, htmlTagLanguage: html() }) : format === 'html' ? html() : []; }
 function editorAttributes() { return { 'aria-label': `${formatNames[currentFormat]} source`, spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off' }; }
 function outputHTML() { return toHTML(source, currentFormat); }
 
@@ -139,11 +153,11 @@ const code = new EditorView({
     doc: source,
     extensions: [
       sourceLanguage.of(languageFor(currentFormat)), history(), bracketMatching(), indentOnInput(),
-      syntaxHighlighting(embedded ? darkHighlightStyle : defaultHighlightStyle),
+      syntaxHighlighting(embedded ? darkHighlightStyle : lightHighlightStyle),
       EditorView.theme({}, { dark: embedded }),
       EditorView.lineWrapping,
       numberGutter.of(settings.lines ? lineNumbers() : []),
-      placeholder('Paste HTML, Markdown or text…'),
+      placeholder('Paste HTML, Markdown or plain text'),
       sourceAttributes.of(EditorView.contentAttributes.of(editorAttributes())),
       keymap.of([...defaultKeymap, ...historyKeymap]),
       EditorView.updateListener.of(update => {
@@ -360,6 +374,16 @@ function requestReplacement(text, name, hint = name) {
   pendingReplacement = { text, name, hint };
   $('#replace-dialog').showModal();
 }
+// The converter pages pass a document through this tab's session storage. It takes
+// the same path as an opened file, so an existing draft is never replaced unasked.
+function takeHandoff() {
+  if (embedded) return;
+  try {
+    const handoff = JSON.parse(sessionStorage.getItem('openwysiwyg.handoff') || 'null');
+    sessionStorage.removeItem('openwysiwyg.handoff');
+    if (typeof handoff?.text === 'string' && handoff.text.trim() && handoff.text !== source) requestReplacement(handoff.text, String(handoff.name || 'document.html'));
+  } catch { /* Nothing was handed over. */ }
+}
 $('#replace-download').addEventListener('click', () => download());
 $('#replace-cancel').addEventListener('click', () => $('#replace-dialog').close());
 $('#replace-confirm').addEventListener('click', () => {
@@ -439,7 +463,7 @@ tinymce.init({
   license_key: 'gpl',
   skin: false,
   content_css: false,
-  content_style: `${contentUi}\n.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before { color:#939990; font-family:system-ui,sans-serif; font-size:16px; font-weight:400; }`,
+  content_style: `${contentUi}\n.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before { left:auto!important; right:auto!important; top:auto; margin:0; padding:0; color:#767c88; font:inherit; }`,
   iframe_attrs: { title: 'Rendered document', sandbox: 'allow-same-origin' },
   content_security_policy: "default-src 'none'; img-src data: blob: https: http:; style-src 'unsafe-inline'; font-src data:; script-src 'none'; form-action 'none'; base-uri 'none'",
   plugins: 'lists advlist link image table searchreplace',
@@ -486,6 +510,7 @@ tinymce.init({
       editor.getDoc().addEventListener('keydown', shortcut);
       document.body.dataset.ready = 'true';
       announceReady();
+      takeHandoff();
     });
     editor.on('input change undo redo', richChanged);
     editor.on('focus', () => { if (mode === 'split') { clearTimeout(syncTimer); renderSource(); } });
